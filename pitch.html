@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarah Jane Robertson — Space Organizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:       #A8B4C0;
+    --blue-light: #C8D4DC;
+    --blue-pale:  #E2E8ED;
+    --blue-dark:  #5A6E7A;
+    --ink:        #111111;
+    --mid:        #555555;
+    --pale:       #F0EDE8;
+    --white:      #FAFAF8;
+    --rule:       #111111;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 16px; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Instrument Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--blue);
+    padding: 3.5rem 4rem 2.8rem;
+    border-bottom: 2px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: 'PITCH DOCUMENT';
+    position: absolute;
+    top: 1.4rem;
+    right: 4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--blue-dark);
+  }
+
+  .header-text {
+    display: flex;
+    gap: 1.6rem;
+    align-items: stretch;
+  }
+
+  .header-bar {
+    width: 5px;
+    background: var(--ink);
+    flex-shrink: 0;
+    border-radius: 1px;
+  }
+
+  .header-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .tagline {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.95rem;
+    color: #333;
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+  }
+
+  .contact {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: #3a3a3a;
+    letter-spacing: 0.06em;
+    display: flex;
+    gap: 1.8rem;
+    flex-wrap: wrap;
+  }
+
+  .contact span { opacity: 0.7; }
+
+  /* ── LAYOUT ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 4rem 5rem;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    border-top: 2px solid var(--ink);
+    padding-top: 2rem;
+    margin-top: 2.8rem;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: reveal 0.5s ease forwards;
+  }
+
+  section:nth-child(1) { animation-delay: 0.1s; }
+  section:nth-child(2) { animation-delay: 0.2s; }
+  section:nth-child(3) { animation-delay: 0.3s; }
+  section:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes reveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 68ch;
+    margin-bottom: 1rem;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  /* ── SERVICE LIST ── */
+  .services {
+    list-style: none;
+    margin: 1rem 0;
+  }
+
+  .services li {
+    display: grid;
+    grid-template-columns: 1.2rem 1fr;
+    gap: 0.6rem;
+    font-size: 0.93rem;
+    line-height: 1.6;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid #ddd;
+    max-width: 68ch;
+  }
+
+  .services li:first-child { border-top: 1px solid #ddd; }
+
+  .services li::before {
+    content: '—';
+    color: var(--blue-dark);
+    font-family: 'DM Mono', monospace;
+    margin-top: 0.05em;
+  }
+
+  .services strong { font-weight: 600; }
+
+  .services em {
+    font-style: italic;
+    color: var(--mid);
+    font-size: 0.88rem;
+  }
+
+  /* ── RATE ── */
+  .rate-block {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1rem;
+    background: var(--blue-pale);
+    border: 1.5px solid var(--ink);
+    padding: 1rem 1.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .rate-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .rate-unit {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--mid);
+  }
+
+  /* ── REFERENCE ── */
+  .reference-box {
+    background: var(--blue-pale);
+    border: 1.5px solid var(--ink);
+    border-left: 5px solid var(--blue-dark);
+    padding: 1.8rem 2rem;
+    max-width: 68ch;
+    position: relative;
+  }
+
+  .reference-box p {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--ink);
+    max-width: none;
+    margin-bottom: 1.2rem;
+  }
+
+  .ref-attribution {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .ref-email {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: lowercase;
+    opacity: 0.75;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 2px solid var(--ink);
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  footer span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    header { padding: 2.5rem 1.5rem 2rem; }
+    header::after { right: 1.5rem; }
+    main { padding: 0 1.5rem 4rem; }
+    footer { padding: 1.2rem 1.5rem; }
+    .contact { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-text">
+    <div class="header-bar"></div>
+    <div class="header-content">
+      <h1 class="name">Sarah Jane Robertson</h1>
+      <p class="tagline">Space Organizer &amp; Interior Consultant</p>
+      <div class="contact">
+        <span>Salt Lake City, UT</span>
+        <span>sjane00@proton.me</span>
+        <span>+1 607 793 4777</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <p class="section-label">About My Work</p>
+    <p>I believe a well-organized space is a form of care — for the people who use it, for the work that happens inside it, and for the texture of daily life. My approach draws on principles of spatial flow, intentional placement, and the quiet logic of things being exactly where they should be. Whether I'm working in a retail environment, a home office, or a living space, I begin by listening: to how the space is currently used, where friction accumulates, and what a client actually needs — not just what they think they need.</p>
+    <p>My background in field geology gave me a deep appreciation for environments where form follows function — where a misplaced tool costs real time, and where clarity of organization is a safety matter as much as an aesthetic one. I bring that same rigor to every project, combined with a genuine eye for proportion, color, and the feeling a room creates when everything is in balance.</p>
+  </section>
+
+  <section>
+    <p class="section-label">Proposed Scope of Work</p>
+    <p>Services are tailored to each client's space and goals. A typical engagement includes the following:</p>
+    <ul class="services">
+      <li><div><strong>Initial Consultation &amp; Assessment</strong> — A walkthrough of the space with structured questions about use patterns, pain points, and priorities. Usually 1–2 hours.</div></li>
+      <li><div><strong>Spatial Analysis &amp; Plan</strong> — A written proposal outlining recommended changes to layout, storage, flow, and aesthetics, with rationale for each decision.</div></li>
+      <li><div><strong>Hands-On Organization</strong> — Physical sorting, purging, labeling, and arrangement. I work alongside the client or independently, depending on preference.</div></li>
+      <li><div><strong>Follow-Up Session</strong> <em>(optional)</em> — A return visit 2–4 weeks post-project to assess what's working, refine systems, and answer questions.</div></li>
+    </ul>
+    <p style="margin-top:1rem;">Available for one-time projects, ongoing monthly maintenance, and move-in/move-out organizing engagements.</p>
+  </section>
+
+  <section>
+    <p class="section-label">Proposed Compensation</p>
+    <div class="rate-block">
+      <span class="rate-number">$65</span>
+      <span class="rate-unit">per hour</span>
+    </div>
+    <p>Billed in 30-minute increments. A brief estimate is provided before work begins so there are no surprises.</p>
+  </section>
+
+  <section>
+    <p class="section-label">Professional Reference</p>
+    <div class="reference-box">
+      <p>I had the pleasure of working with Sarah Robertson during her time at Zanskar Geothermal &amp; Minerals, where she was responsible for the build-out and ongoing curation of our warehouse and field operations space.</p>
+      <p>Sarah has a rare combination of skills: a strong eye for design, a real sense for how people move through and use a space, and the organizational rigor to make a working environment actually function day-to-day. When she took on our warehouse, she didn't just decorate it — she thought carefully about flow, storage, sightlines, and the small details that make a space feel intentional rather than industrial. The result was a space that our field teams genuinely enjoyed coming back to between trips, and that visitors consistently commented on.</p>
+      <p>What stood out most was her thoughtfulness. Sarah asked good questions about how the space was used, who used it, and what wasn't working before she made decisions — and her solutions reflected that care. She has a natural sense for balance, color, and proportion, and pairs it with the practical instinct to make sure things are also organized, labeled, and easy to maintain. I'd recommend Sarah without hesitation for organization or interior design work. Whoever hires her is going to end up with a space that's both more beautiful and more functional than they thought possible. Please feel free to reach out if you'd like to discuss further.</p>
+      <p class="ref-attribution">— Jackie Mallett, People Ops, Zanskar Geothermal &amp; Minerals<br><span class="ref-email">jackie@zanskar.us</span></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Sarah Jane Robertson &nbsp;·&nbsp; Space Organizer &nbsp;·&nbsp; Salt Lake City, UT</span>
+</footer>
+
+</body>
+</html>
